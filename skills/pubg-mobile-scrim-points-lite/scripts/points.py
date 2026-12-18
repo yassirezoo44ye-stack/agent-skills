@@ -52,15 +52,15 @@ fmt = lambda x: str(int(x)) if x == int(x) else f'{x:.1f}'
 with open(a.out + '.csv', 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f); w.writerow(['rank', 'team', 'matches', 'wins', 'placement_pts', 'kills', 'total'])
     for i, (t, s) in enumerate(res, 1): w.writerow([i, t, s['played'], s['wins'], fmt(s['pp']), s['kills'], fmt(s['pp'] + s['kp'])])
-trs = ''.join(f"<tr{' class=top' if i <= 3 else ''}><td>{i}</td><td class=t>{html.escape(t)}</td><td>{s['wins']}</td><td>{fmt(s['pp'])}</td><td>{s['kills']}</td><td class=tot>{fmt(s['pp'] + s['kp'])}</td></tr>" for i, (t, s) in enumerate(res, 1))
-page = f"""<!DOCTYPE html><html dir="auto"><head><meta charset="utf-8"><title>{html.escape(a.title)}</title>
+trs = ''.join(f"<tr{' class=top' if i <= 3 else ''}><td>{i}</td><td class=t><bdi>{html.escape(t)}</bdi></td><td>{s['wins']}</td><td>{fmt(s['pp'])}</td><td>{s['kills']}</td><td class=tot>{fmt(s['pp'] + s['kp'])}</td></tr>" for i, (t, s) in enumerate(res, 1))
+page = f"""<!DOCTYPE html><html dir="ltr"><head><meta charset="utf-8"><title>{html.escape(a.title)}</title>
 <style>body{{margin:0;background:#0f1115;color:#f2f2f2;font:16px system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;justify-content:center;padding:32px}}
 .card{{width:min(760px,100%);background:#171a21;border-radius:16px;padding:24px}}h1{{margin:0 0 4px;font-size:30px}}p{{margin:0 0 18px;color:#9aa3b2}}
 table{{width:100%;border-collapse:collapse}}th{{color:#f5b301;font-size:13px;text-align:center;padding:8px;border-bottom:2px solid #f5b301}}
-td{{text-align:center;padding:10px 8px;border-bottom:1px solid #262b35}}td.t{{text-align:start;font-weight:600;unicode-bidi:plaintext}}
+td{{text-align:center;padding:10px 8px;border-bottom:1px solid #262b35}}td.t{{text-align:left;font-weight:600}}td.t bdi{{unicode-bidi:isolate}}
 td.tot{{font-weight:800;color:#f5b301;font-size:18px}}tr.top td:first-child{{color:#0f1115;background:#f5b301;font-weight:800}}</style></head>
-<body><div class="card"><h1>{html.escape(a.title)}</h1><p>{len(order)} matches · placement + {fmt(a.kill_points)} per kill</p>
-<table><tr><th>#</th><th style="text-align:start">Team</th><th>WWCD</th><th>Place pts</th><th>Kills</th><th>Total</th></tr>{trs}</table></div></body></html>"""
+<body><div class="card"><h1 dir="auto">{html.escape(a.title)}</h1><p>{len(order)} matches · placement + {fmt(a.kill_points)} per kill</p>
+<table><tr><th>#</th><th style="text-align:left">Team</th><th>WWCD</th><th>Place pts</th><th>Kills</th><th>Total</th></tr>{trs}</table></div></body></html>"""
 open(a.out + '.html', 'w', encoding='utf-8').write(page)
 print(f'{len(S)} teams, {len(order)} matches -> {a.out}.csv, {a.out}.html')
 for w in warnings: print('CHECK:', w)
